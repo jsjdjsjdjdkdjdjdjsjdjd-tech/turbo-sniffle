@@ -1,0 +1,98 @@
+local redzlibContent = game:HttpGet(
+    "https://raw.githubusercontent.com/jsjdjsjdjdkdjdjdjsjdjd-tech/super-spoon/refs/heads/main/Neutron_FullWindow_Background.lua",
+    true
+)
+
+local redzlib = loadstring(redzlibContent)()
+if not redzlib then
+    error("فشل تحميل مكتبة نيوترون")
+end
+
+local Window = redzlib:MakeWindow({
+    Title = "نيوترون هَب",
+    SaveFolder = ""
+})
+
+
+local MovementTab = Window:MakeTab({
+    Title = "الحركة",
+    Icon = "flame"
+})
+
+MovementTab:AddSection({
+    Title = "إعدادات الحركة"
+})
+
+MovementTab:AddSlider({
+    Title = "سرعة المشي",
+    MinValue = 16,
+    MaxValue = 32,
+    Default = 16,
+    Callback = function(Value)
+        local Character = game.Players.LocalPlayer.Character
+        local Humanoid = Character and Character:FindFirstChildOfClass("Humanoid")
+
+        if Humanoid then
+            Humanoid.WalkSpeed = Value
+        end
+    end
+})
+
+MovementTab:AddSlider({
+    Title = "قوة القفز",
+    MinValue = 50,
+    MaxValue = 100,
+    Default = 50,
+    Callback = function(Value)
+        local Character = game.Players.LocalPlayer.Character
+        local Humanoid = Character and Character:FindFirstChildOfClass("Humanoid")
+
+        if Humanoid then
+            if Humanoid.UseJumpPower then
+                Humanoid.JumpPower = Value
+            else
+                Humanoid.JumpHeight = Value / 7
+            end
+        end
+    end
+})
+
+
+local ToolsTab = Window:MakeTab({
+    Title = "الأدوات",
+    Icon = "settings"
+})
+
+ToolsTab:AddSection({
+    Title = "أدوات اللاعب"
+})
+
+ToolsTab:AddButton({
+    Title = "إعادة الشخصية",
+    Callback = function()
+        local Character = game.Players.LocalPlayer.Character
+        local Humanoid = Character and Character:FindFirstChildOfClass("Humanoid")
+
+        if Humanoid then
+            Humanoid.Health = 0
+        end
+    end
+})
+
+ToolsTab:AddButton({
+    Title = "إرجاع الحركة للوضع الطبيعي",
+    Callback = function()
+        local Character = game.Players.LocalPlayer.Character
+        local Humanoid = Character and Character:FindFirstChildOfClass("Humanoid")
+
+        if Humanoid then
+            Humanoid.WalkSpeed = 16
+
+            if Humanoid.UseJumpPower then
+                Humanoid.JumpPower = 50
+            else
+                Humanoid.JumpHeight = 50 / 7
+            end
+        end
+    end
+})
